@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pustaka — Perpustakaan Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* === DESIGN TOKENS === */
+:root{--bg:#F7F9FC;--bg-alt:#EEF1F8;--card:#fff;--text:#0F172A;--text2:#475569;--muted:#94A3B8;--accent:#4F6AF6;--accent-h:#3D55D9;--accent-l:#EDF0FE;--accent-g:rgba(79,106,246,.15);--border:#E2E8F0;--border-l:#F1F5F9;--sh-s:0 1px 2px rgba(15,23,42,.04);--sh:0 2px 8px rgba(15,23,42,.06);--sh-m:0 4px 16px rgba(15,23,42,.08);--sh-l:0 12px 32px rgba(15,23,42,.1);--r:12px;--rs:8px;--rl:16px;--cream:#FFFBF5;--ok:#059669;--ok-l:#ECFDF5;--warn:#D97706;--warn-l:#FFFBEB;--err:#DC2626;--err-l:#FEF2F2;--nav:68px;--fi:#7C3AED;--fi-l:#F5F3FF;--te:#2563EB;--te-l:#EFF6FF;--se:#D97706;--se-l:#FFFBEB;--bi:#059669;--bi-l:#ECFDF5;--sa:#0891B2;--sa-l:#ECFEFF}
+[data-theme="dark"]{--bg:#0B1121;--bg-alt:#131B2E;--card:#162032;--text:#E8EDF5;--text2:#94A3B8;--muted:#64748B;--accent:#818CF8;--accent-h:#6366F1;--accent-l:#1E1B4B;--accent-g:rgba(129,140,248,.12);--border:#1E293B;--border-l:#1A2438;--sh-s:0 1px 2px rgba(0,0,0,.15);--sh:0 2px 8px rgba(0,0,0,.2);--sh-m:0 4px 16px rgba(0,0,0,.25);--sh-l:0 12px 32px rgba(0,0,0,.3);--cream:#131B2E;--ok-l:#052E16;--warn-l:#451A03;--err-l:#450A0A;--fi-l:#1A1035;--te-l:#0C1A35;--se-l:#1A1505;--bi-l:#052E16;--sa-l:#042F3A}
+
+/* === RESET === */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;outline:none}
+input,select{font-family:inherit;outline:none}
+img{display:block;max-width:100%}
+ul{list-style:none}
+
+/* === TYPOGRAPHY === */
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;line-height:1.2}
+h3{font-size:1.125rem;font-weight:600}
+.grad-text{background:linear-gradient(135deg,var(--accent),#A855F7,#EC4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* === BUTTONS === */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 24px;border-radius:var(--rs);font-size:.875rem;font-weight:600;transition:all .25s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;white-space:nowrap}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.15);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.btn:active::after{transform:scaleX(1)}
+.btn-p{background:var(--accent);color:#fff;box-shadow:0 2px 8px var(--accent-g)}
+.btn-p:hover{background:var(--accent-h);transform:translateY(-1px);box-shadow:0 4px 16px var(--accent-g)}
+.btn-s{background:var(--card);color:var(--text);border:1.5px solid var(--border)}
+.btn-s:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-l)}
+.btn-d{background:var(--err);color:#fff}
+.btn-d:hover{background:#B91C1C;transform:translateY(-1px)}
+.btn-sm{padding:6px 14px;font-size:.8rem;border-radius:6px}
+.btn-lg{padding:14px 32px;font-size:1rem;border-radius:var(--r)}
+.btn-icon{width:40px;height:40px;padding:0;border-radius:var(--rs)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+
+/* === CARDS === */
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--sh-s);transition:all .3s cubic-bezier(.4,0,.2,1)}
+.card:hover{box-shadow:var(--sh-m)}
+
+/* === FORMS === */
+.fg{margin-bottom:20px}
+.fl{display:block;font-size:.8125rem;font-weight:600;color:var(--text2);margin-bottom:6px}
+.fi{width:100%;padding:11px 16px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--rs);color:var(--text);font-size:.9rem;transition:all .25s}
+.fi::placeholder{color:var(--muted)}
+.fi:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-g);background:var(--card)}
+.fe{font-size:.75rem;color:var(--err);margin-top:4px;display:none}
+.fe.show{display:block}
+
+/* === BADGES === */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:.7rem;font-weight:600;letter-spacing:.02em}
+.b-ok{background:var(--ok-l);color:var(--ok)}
+.b-warn{background:var(--warn-l);color:var(--warn)}
+.b-fi{background:var(--fi-l);color:var(--fi)}
+.b-te{background:var(--te-l);color:var(--te)}
+.b-se{background:var(--se-l);color:var(--se)}
+.b-bi{background:var(--bi-l);color:var(--bi)}
+.b-sa{background:var(--sa-l);color:var(--sa)}
+
+/* === TOAST === */
+#toasts{position:fixed;top:84px;right:20px;z-index:10000;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--border);box-shadow:var(--sh-l);min-width:280px;max-width:400px;pointer-events:auto;animation:tIn .4s cubic-bezier(.16,1,.3,1) forwards}
+.toast.out{animation:tOut .3s ease forwards}
+.t-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.toast-ok .t-icon{background:var(--ok-l);color:var(--ok)}
+.toast-err .t-icon{background:var(--err-l);color:var(--err)}
+.toast-info .t-icon{background:var(--accent-l);color:var(--accent)}
+.t-body{flex:1}
+.t-title{font-size:.8125rem;font-weight:600}
+.t-msg{font-size:.75rem;color:var(--text2);margin-top:1px}
+.t-close{background:none;color:var(--muted);font-size:.85rem;padding:4px;cursor:pointer;transition:color .2s}
+.t-close:hover{color:var(--text)}
+@keyframes tIn{from{opacity:0;transform:translateX(40px) scale(.95)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes tOut{to{opacity:0;transform:translateX(40px) scale(.95)}}
+
+/* === MODAL === */
+#mOverlay{position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.4);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .3s;padding:20px}
+#mOverlay.on{opacity:1;visibility:visible}
+#mContent{background:var(--card);border-radius:var(--rl);border:1px solid var(--border);box-shadow:var(--sh-l);width:100%;max-width:520px;max-height:85vh;overflow-y:auto;transform:translateY(20px) scale(.97);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+#mOverlay.on #mContent{transform:translateY(0) scale(1)}
+.m-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border)}
+.m-head h3{font-size:1.0625rem}
+.m-close{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--muted);font-size:.85rem;transition:all .2s}
+.m-close:hover{background:var(--err-l);color:var(--err)}
+.m-body{padding:24px}
+.m-foot{display:flex;gap:10px;justify-content:flex-end;padding:16px 24px;border-top:1px solid var(--border)}
+
+/* === SKELETON === */
+.skel{background:linear-gradient(90deg,var(--bg-alt) 25%,var(--border-l) 50%,var(--bg-alt) 75%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite;border-radius:var(--rs)}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* === EMPTY STATE === */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;text-align:center}
+.empty-ic{width:80px;height:80px;border-radius:50%;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:var(--muted);margin-bottom:20px}
+.empty h3{color:var(--text2);margin-bottom:8px}
+.empty p{color:var(--muted);font-size:.875rem;max-width:360px}
+
+/* === NAVBAR === */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:5000;height:var(--nav);background:rgba(247,249,252,.82);backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid var(--border);transition:all .35s}
+[data-theme="dark"] .navbar{background:rgba(11,17,33,.82)}
+.nav-c{max-width:1200px;margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:700;cursor:pointer}
+.nav-logo-ic{width:36px;height:36px;border-radius:10px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem;box-shadow:0 2px 8px var(--accent-g)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-l{padding:8px 18px;border-radius:var(--rs);font-size:.875rem;font-weight:500;color:var(--text2);transition:all .2s;cursor:pointer}
+.nav-l:hover{color:var(--accent);background:var(--accent-l)}
+.nav-l.on{color:var(--accent);background:var(--accent-l);font-weight:600}
+.nav-acts{display:flex;align-items:center;gap:8px}
+.th-toggle{width:40px;height:40px;border-radius:var(--rs);display:flex;align-items:center;justify-content:center;background:var(--bg-alt);color:var(--text2);font-size:.95rem;transition:all .25s;border:1px solid var(--border)}
+.th-toggle:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-l)}
+.u-menu{position:relative}
+.u-av{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .25s;border:2px solid var(--accent-l)}
+.u-av:hover{transform:scale(1.05);box-shadow:0 2px 12px var(--accent-g)}
+.u-dd{position:absolute;top:calc(100% + 8px);right:0;width:220px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-l);padding:8px;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transition:all .25s cubic-bezier(.16,1,.3,1)}
+.u-dd.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.u-dd-name{padding:10px 12px;font-size:.8125rem;font-weight:600;border-bottom:1px solid var(--border);margin-bottom:4px}
+.u-dd-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;font-size:.8125rem;color:var(--text2);cursor:pointer;transition:all .2s}
+.u-dd-item:hover{background:var(--accent-l);color:var(--accent)}
+.u-dd-item i{width:16px;text-align:center;font-size:.8rem}
+.u-dd-div{height:1px;background:var(--border);margin:4px 0}
+.u-dd-item.dng:hover{background:var(--err-l);color:var(--err)}
+.mob-tog{display:none;width:40px;height:40px;border-radius:var(--rs);background:var(--bg-alt);color:var(--text2);font-size:1.1rem;align-items:center;justify-content:center;border:1px solid var(--border)}
+.mob-menu{display:none;position:fixed;top:var(--nav);left:0;right:0;background:var(--card);border-bottom:1px solid var(--border);padding:16px;z-index:4999;flex-direction:column;gap:4px;box-shadow:var(--sh-m)}
+.mob-menu.open{display:flex}
+.mob-menu .nav-l{padding:12px 16px}
+.mob-div{height:1px;background:var(--border);margin:8px 0}
+
+/* === PAGES === */
+.page{display:none;padding-top:var(--nav);min-height:100vh;animation:pgIn .45s cubic-bezier(.16,1,.3,1)}
+.page.on{display:block}
+@keyframes pgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.ctn{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* === HERO === */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--accent-l) 0%,var(--bg) 40%,var(--cream) 80%,var(--bg-alt) 100%);min-height:calc(100vh - var(--nav));display:flex;align-items:center}
+[data-theme="dark"] .hero{background:linear-gradient(160deg,var(--accent-l) 0%,var(--bg) 40%,var(--bg-alt) 100%)}
+.hero-sh{position:absolute;border-radius:50%;opacity:.07;pointer-events:none}
+.hs1{width:500px;height:500px;background:var(--accent);top:-150px;right:-100px;animation:hFloat 8s ease-in-out infinite}
+.hs2{width:300px;height:300px;background:#A855F7;bottom:-80px;left:-80px;animation:hFloat 10s ease-in-out infinite reverse}
+.hs3{width:200px;height:200px;background:#EC4899;top:30%;left:50%;animation:hFloat 7s ease-in-out infinite 1s}
+@keyframes hFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(20px,-20px) scale(1.05)}66%{transform:translate(-15px,15px) scale(.95)}}
+.hero-c{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:60px 0}
+.hero-t p{font-size:1.0625rem;color:var(--text2);line-height:1.7;margin-bottom:32px;max-width:500px}
+.hero-acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero-v{position:relative;display:flex;align-items:center;justify-content:center;min-height:380px}
+.hero-stack{position:relative;width:280px;height:360px}
+.hero-bk{position:absolute;width:150px;height:210px;border-radius:10px;overflow:hidden;box-shadow:var(--sh-l);transition:all .5s cubic-bezier(.16,1,.3,1);cursor:pointer}
+.hero-bk:hover{transform:rotate(0) translateX(0) translateY(-10px) scale(1.08)!important;z-index:10!important}
+.hero-bk:nth-child(1){transform:rotate(-12deg) translateX(-30px);z-index:1}
+.hero-bk:nth-child(2){transform:rotate(0) translateX(0);z-index:3;top:20px}
+.hero-bk:nth-child(3){transform:rotate(12deg) translateX(30px);z-index:1}
+.hero-cv{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;position:relative}
+.hero-cv::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(255,255,255,.04) 8px,rgba(255,255,255,.04) 16px)}
+.hero-lt{font-size:2.5rem;font-weight:800;color:rgba(255,255,255,.9);position:relative;z-index:1}
+.hero-st{font-size:.65rem;font-weight:500;color:rgba(255,255,255,.7);margin-top:8px;position:relative;z-index:1;line-height:1.3}
+
+/* === FEATURES === */
+.feat-sec{padding:80px 0}
+.sec-hd{text-align:center;margin-bottom:48px}
+.sec-hd h2{margin-bottom:12px}
+.sec-hd p{color:var(--text2);font-size:.9375rem;max-width:520px;margin:0 auto}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feat-card{padding:32px 28px;text-align:center;transition:all .3s}
+.feat-card:hover{transform:translateY(-4px)}
+.feat-ic{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin:0 auto 20px}
+.feat-card h3{margin-bottom:8px;font-size:1rem}
+.feat-card p{font-size:.8125rem;color:var(--text2);line-height:1.6}
+
+/* === POPULAR === */
+.pop-sec{padding:40px 0 80px}
+.pop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}
+
+/* === STATS === */
+.stats-sec{padding:60px 0;background:var(--bg-alt);transition:background .4s}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat-c{text-align:center;padding:28px 16px;border:none;background:0 0;box-shadow:none}
+.stat-n{font-size:2rem;font-weight:800;color:var(--accent);margin-bottom:4px}
+.stat-l{font-size:.8125rem;color:var(--muted);font-weight:500}
+
+/* === BOOK CARD === */
+.bk-card{background:var(--card);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--sh-s);overflow:hidden;transition:all .3s cubic-bezier(.4,0,.2,1);position:relative}
+.bk-card:hover{transform:translateY(-4px);box-shadow:var(--sh-m)}
+.bk-cv{width:100%;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;position:relative;overflow:hidden}
+.bk-cv::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,.03) 10px,rgba(255,255,255,.03) 20px)}
+.bk-lt{font-size:2rem;font-weight:800;color:rgba(255,255,255,.88);position:relative;z-index:1}
+.bk-mt{font-size:.6rem;font-weight:500;color:rgba(255,255,255,.6);margin-top:6px;position:relative;z-index:1;line-height:1.3;max-width:90%}
+.bk-badges{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:4px;z-index:2}
+.bk-badges .badge{font-size:.6rem;padding:2px 8px;backdrop-filter:blur(8px)}
+.bk-acts{position:absolute;top:10px;right:10px;display:flex;gap:4px;z-index:2}
+.bk-act{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.9);color:var(--muted);font-size:.75rem;transition:all .2s;backdrop-filter:blur(8px);border:none;cursor:pointer}
+[data-theme="dark"] .bk-act{background:rgba(0,0,0,.5);color:rgba(255,255,255,.7)}
+.bk-act:hover{color:var(--err);transform:scale(1.1)}
+.bk-act.bmed{color:#EC4899}
+.bk-body{padding:16px}
+.bk-ttl{font-size:.875rem;font-weight:600;color:var(--text);margin-bottom:4px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bk-aut{font-size:.75rem;color:var(--muted);margin-bottom:4px}
+.bk-yr{font-size:.7rem;color:var(--muted);margin-bottom:12px}
+.bk-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bk-foot .badge{flex-shrink:0}
+.bk-bor{padding:6px 14px;border-radius:6px;font-size:.7rem;font-weight:600;transition:all .25s;border:none;cursor:pointer}
+.bk-bor.av{background:var(--accent);color:#fff}
+.bk-bor.av:hover{background:var(--accent-h);transform:scale(1.03)}
+.bk-bor.brd{background:var(--bg-alt);color:var(--muted);cursor:default}
+
+/* === CATALOG === */
+.cat-hd{padding:32px 0 24px}
+.cat-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.cat-sw{flex:1;min-width:240px;position:relative}
+.cat-sw i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem}
+.cat-si{width:100%;padding:10px 14px 10px 40px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--rs);color:var(--text);font-size:.875rem;transition:all .25s}
+.cat-si:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-g)}
+.cat-fil{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cat-fs{padding:10px 36px 10px 14px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--rs);color:var(--text);font-size:.8125rem;cursor:pointer;transition:all .25s;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.cat-fs:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-g)}
+.cat-info{font-size:.8125rem;color:var(--muted);padding:16px 0}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px;padding-bottom:60px}
+.cat-skel{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px;padding-bottom:60px}
+.sk-bk{border-radius:var(--r);overflow:hidden}
+.sk-cv{width:100%;aspect-ratio:3/4}
+.sk-bd{padding:16px}
+.sk-ln{height:12px;border-radius:6px;margin-bottom:8px}
+.sk-ln:last-child{width:60%;margin-bottom:0}
+
+/* === AUTH === */
+.auth-pg{min-height:calc(100vh - var(--nav));display:flex;align-items:center;justify-content:center;padding:40px 20px;background:linear-gradient(160deg,var(--accent-l) 0%,var(--bg) 50%,var(--cream) 100%)}
+[data-theme="dark"] .auth-pg{background:linear-gradient(160deg,var(--accent-l) 0%,var(--bg) 100%)}
+.auth-card{width:100%;max-width:420px;padding:40px 36px;background:var(--card);border-radius:var(--rl);border:1px solid var(--border);box-shadow:var(--sh-l)}
+.auth-hd{text-align:center;margin-bottom:32px}
+.auth-logo{width:48px;height:48px;border-radius:14px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin:0 auto 16px;box-shadow:0 4px 12px var(--accent-g)}
+.auth-hd h2{margin-bottom:6px}
+.auth-hd p{font-size:.8125rem;color:var(--muted)}
+.auth-ft{text-align:center;margin-top:24px;font-size:.8125rem;color:var(--muted)}
+.auth-ft a{color:var(--accent);font-weight:600;cursor:pointer}
+.auth-ft a:hover{text-decoration:underline}
+.auth-adm{text-align:center;margin-top:16px;font-size:.75rem;color:var(--muted)}
+.auth-adm a{color:var(--muted);cursor:pointer;text-decoration:underline}
+
+/* === ADMIN === */
+.adm-pg{padding:32px 0 60px}
+.adm-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:32px}
+.adm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.adm-sc{padding:20px;display:flex;align-items:center;gap:16px}
+.adm-si{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.adm-sn{font-size:1.25rem;font-weight:700}
+.adm-sl{font-size:.75rem;color:var(--muted);font-weight:500}
+.adm-tw{background:var(--card);border-radius:var(--rl);border:1px solid var(--border);overflow:hidden}
+.adm-th{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:12px}
+.adm-th h3{font-size:1rem}
+.adm-sw{position:relative}
+.adm-sw i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.8rem}
+.adm-se{padding:8px 14px 8px 36px;width:260px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--rs);color:var(--text);font-size:.8125rem;transition:all .25s}
+.adm-se:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-g)}
+.adm-tb{width:100%;overflow-x:auto}
+.adm-tb table{width:100%;border-collapse:collapse;min-width:700px}
+.adm-tb th{text-align:left;padding:12px 16px;font-size:.7rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;background:var(--bg-alt);border-bottom:1px solid var(--border)}
+.adm-tb td{padding:14px 16px;font-size:.8125rem;border-bottom:1px solid var(--border-l);color:var(--text2);vertical-align:middle}
+.adm-tb tr:last-child td{border-bottom:none}
+.adm-tb tr:hover td{background:var(--accent-l)}
+.adm-bi{display:flex;align-items:center;gap:12px}
+.adm-mc{width:36px;height:48px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:rgba(255,255,255,.9);flex-shrink:0}
+.adm-btl{font-weight:600;color:var(--text)}
+.adm-ab{display:flex;gap:6px}
+.adm-abtn{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:all .2s;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer}
+.adm-abtn:hover{transform:scale(1.08)}
+.adm-abtn.edt:hover{background:var(--accent-l);color:var(--accent);border-color:var(--accent)}
+.adm-abtn.del:hover{background:var(--err-l);color:var(--err);border-color:var(--err)}
+
+/* === HISTORY / BOOKMARK ITEMS === */
+.hi{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border-l)}
+.hi:last-child{border-bottom:none}
+.hi-cv{width:40px;height:56px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:rgba(255,255,255,.9);flex-shrink:0}
+.hi-ttl{font-size:.8125rem;font-weight:600;color:var(--text)}
+.hi-dt{font-size:.7rem;color:var(--muted);margin-top:2px}
+.bmi{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border-l);cursor:pointer;transition:background .2s}
+.bmi:last-child{border-bottom:none}
+.bmi:hover .bmi-t{color:var(--accent)}
+.bmi-t{font-size:.8125rem;font-weight:600;color:var(--text);transition:color .2s}
+.bmi-a{font-size:.7rem;color:var(--muted);margin-top:2px}
+.bmi-r{background:none;color:var(--muted);font-size:.75rem;padding:4px 8px;border-radius:4px;transition:all .2s;cursor:pointer;border:none}
+.bmi-r:hover{color:var(--err);background:var(--err-l)}
+
+/* === FOOTER === */
+.footer{background:var(--bg-alt);border-top:1px solid var(--border);padding:48px 0 24px;transition:background .4s}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.ft-brand p{font-size:.8125rem;color:var(--muted);margin-top:12px;line-height:1.7;max-width:300px}
+.ft-col h4{font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);margin-bottom:16px}
+.ft-col a{display:block;font-size:.8125rem;color:var(--muted);padding:4px 0;transition:color .2s;cursor:pointer}
+.ft-col a:hover{color:var(--accent)}
+.ft-bot{padding-top:24px;border-top:1px solid var(--border);text-align:center;font-size:.75rem;color:var(--muted)}
+
+/* === FADE UP === */
+.fu{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+.fu.vis{opacity:1;transform:translateY(0)}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+::selection{background:var(--accent);color:#fff}
+
+/* === RESPONSIVE === */
+@media(max-width:1024px){.hero-c{grid-template-columns:1fr;gap:40px;text-align:center}.hero-t p{margin:0 auto 32px}.hero-acts{justify-content:center}.hero-v{display:none}.feat-grid{grid-template-columns:repeat(2,1fr)}.stats-grid{grid-template-columns:repeat(2,1fr)}.adm-stats{grid-template-columns:repeat(2,1fr)}.ft-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.nav-links{display:none}.mob-tog{display:flex}.feat-grid{grid-template-columns:1fr}.pop-grid{grid-template-columns:repeat(2,1fr);gap:16px}.cat-grid,.cat-skel{grid-template-columns:repeat(2,1fr);gap:14px}.cat-bar{flex-direction:column}.cat-sw{min-width:100%}.cat-fil{width:100%}.cat-fil .cat-fs{flex:1}.adm-stats{grid-template-columns:1fr 1fr}.ft-grid{grid-template-columns:1fr;gap:28px}.auth-card{padding:32px 24px}.adm-hd{flex-direction:column;align-items:flex-start}.adm-th{flex-direction:column;align-items:flex-start}.adm-sw{width:100%}.adm-se{width:100%}}
+@media(max-width:480px){.ctn{padding:0 16px}h1{font-size:1.75rem}.hero-acts{flex-direction:column;width:100%}.hero-acts .btn{width:100%}.pop-grid,.cat-grid,.cat-skel{grid-template-columns:repeat(2,1fr);gap:10px}.bk-body{padding:12px}.bk-ttl{font-size:.8rem}.bk-bor{padding:5px 10px;font-size:.65rem}.toast{min-width:auto;max-width:calc(100vw - 40px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+<div class="nav-c">
+    <div class="nav-logo" onclick="nav('home')"><div class="nav-logo-ic"><i class="fas fa-book-open"></i></div><span>Pustaka</span></div>
+    <div class="nav-links" id="navLinks">
+        <div class="nav-l" data-p="home" onclick="nav('home')">Beranda</div>
+        <div class="nav-l" data-p="catalog" onclick="nav('catalog')">Katalog</div>
+        <div class="nav-l" data-p="login" onclick="nav('login')" id="nLogin">Masuk</div>
+        <div class="nav-l" data-p="register" onclick="nav('register')" id="nReg">Daftar</div>
+    </div>
+    <div class="nav-acts">
+        <button class="th-toggle" onclick="togTheme()" title="Mode Gelap" aria-label="Toggle dark mode"><i class="fas fa-moon" id="thIc"></i></button>
+        <div class="u-menu" id="uMenu" style="display:none">
+            <button class="u-av" id="uAv" onclick="togDD()" aria-label="Menu pengguna">U</button>
+            <div class="u-dd" id="uDD">
+                <div class="u-dd-name" id="uDDn">User</div>
+                <div class="u-dd-item" onclick="showHist()"><i class="fas fa-clock-rotate-left"></i> Riwayat Pinjaman</div>
+                <div class="u-dd-item" onclick="showBmk()"><i class="fas fa-heart"></i> Favorit Saya</div>
+                <div class="u-dd-item" onclick="nav('admin')" id="nAdm" style="display:none"><i class="fas fa-shield-halved"></i> Panel Admin</div>
+                <div class="u-dd-div"></div>
+                <div class="u-dd-item dng" onclick="logout()"><i class="fas fa-right-from-bracket"></i> Keluar</div>
+            </div>
+        </div>
+        <button class="mob-tog" onclick="togMob()" aria-label="Menu"><i class="fas fa-bars" id="mobIc"></i></button>
+    </div>
+</div>
+<div class="mob-menu" id="mobMenu">
+    <div class="nav-l" onclick="nav('home');cMob()">Beranda</div>
+    <div class="nav-l" onclick="nav('catalog');cMob()">Katalog</div>
+    <div class="mob-div" id="mDiv1"></div>
+    <div class="nav-l" onclick="nav('login');cMob()" id="mLogin">Masuk</div>
+    <div class="nav-l" onclick="nav('register');cMob()" id="mReg">Daftar</div>
+    <div class="mob-div" id="mDiv2" style="display:none"></div>
+    <div class="nav-l" onclick="showHist();cMob()" id="mHist" style="display:none">Riwayat Pinjaman</div>
+    <div class="nav-l" onclick="showBmk();cMob()" id="mBmk" style="display:none">Favorit Saya</div>
+    <div class="nav-l" onclick="nav('admin');cMob()" id="mAdm" style="display:none">Panel Admin</div>
+    <div class="nav-l" onclick="logout();cMob()" id="mOut" style="display:none;color:var(--err)">Keluar</div>
+</div>
+</nav>
+
+<!-- PAGES -->
+<main id="app">
+
+<!-- HOME -->
+<section id="pg-home" class="page on">
+<div class="hero">
+    <div class="hero-sh hs1"></div><div class="hero-sh hs2"></div><div class="hero-sh hs3"></div>
+    <div class="ctn"><div class="hero-c">
+        <div class="hero-t">
+            <h1>Temukan Dunia<br><span class="grad-text">Melalui Halaman</span></h1>
+            <p>Jelajahi ribuan koleksi buku dari berbagai kategori. Pinjam buku favoritmu kapan saja, di mana saja — tanpa biaya, tanpa ribet.</p>
+            <div class="hero-acts">
+                <button class="btn btn-p btn-lg" onclick="nav('catalog')"><i class="fas fa-compass"></i> Jelajahi Katalog</button>
+                <button class="btn btn-s btn-lg" onclick="nav('register')"><i class="fas fa-user-plus"></i> Daftar Gratis</button>
+            </div>
+        </div>
+        <div class="hero-v"><div class="hero-stack">
+            <div class="hero-bk"><div class="hero-cv" style="background:linear-gradient(135deg,#7C3AED,#A855F7)"><div class="hero-lt">L</div><div class="hero-st">Laskar Pelangi</div></div></div>
+            <div class="hero-bk"><div class="hero-cv" style="background:linear-gradient(135deg,#2563EB,#3B82F6)"><div class="hero-lt">C</div><div class="hero-st">Clean Code</div></div></div>
+            <div class="hero-bk"><div class="hero-cv" style="background:linear-gradient(135deg,#059669,#10B981)"><div class="hero-lt">Z</div><div class="hero-st">Zero to One</div></div></div>
+        </div></div>
+    </div></div>
+</div>
+<div class="feat-sec"><div class="ctn">
+    <div class="sec-hd fu"><h2>Mengapa Pustaka?</h2><p>Platform perpustakaan digital yang dirancang untuk kemudahan dan kenyamananmu</p></div>
+    <div class="feat-grid">
+        <div class="card feat-card fu"><div class="feat-ic" style="background:var(--accent-l);color:var(--accent)"><i class="fas fa-book-open-reader"></i></div><h3>Koleksi Lengkap</h3><p>Ratusan judul buku dari berbagai kategori: fiksi, teknologi, sejarah, bisnis, dan sains.</p></div>
+        <div class="card feat-card fu"><div class="feat-ic" style="background:var(--ok-l);color:var(--ok)"><i class="fas fa-bolt"></i></div><h3>Pinjam Instan</h3><p>Proses peminjaman cepat tanpa antri. Klik tombol pinjam dan buku siap dibaca.</p></div>
+        <div class="card feat-card fu"><div class="feat-ic" style="background:var(--warn-l);color:var(--warn)"><i class="fas fa-magnifying-glass"></i></div><h3>Pencarian Cerdas</h3><p>Cari buku berdasarkan judul, penulis, atau kategori dengan hasil realtime.</p></div>
+        <div class="card feat-card fu"><div class="feat-ic" style="background:var(--fi-l);color:var(--fi)"><i class="fas fa-heart"></i></div><h3>Favorit & Bookmark</h3><p>Simpan buku favoritmu ke daftar bookmark untuk akses cepat nanti.</p></div>
+        <div class="card feat-card fu"><div class="feat-ic" style="background:var(--sa-l);color:var(--sa)"><i class="fas fa-clock-rotate-left"></i></div><h3>Riwayat Pinjaman</h3><p>Pantau semua buku yang pernah kamu pinjam lengkap dengan tanggalnya.</p></div>
+        <div class="card feat-card fu"><div class="feat-ic" style="background:var(--te-l);color:var(--te)"><i class="fas fa-moon"></i></div><h3>Mode Gelap</h3><p>Nyaman membaca di malam hari dengan tema gelap yang elegan.</p></div>
+    </div>
+</div></div>
+<div class="pop-sec"><div class="ctn">
+    <div class="sec-hd fu"><h2>Buku Populer</h2><p>Buku-buku yang paling banyak diminati pembaca</p></div>
+    <div class="pop-grid" id="popGrid"></div>
+    <div style="text-align:center;margin-top:36px" class="fu"><button class="btn btn-s" onclick="nav('catalog')">Lihat Semua Katalog <i class="fas fa-arrow-right"></i></button></div>
+</div></div>
+<div class="stats-sec"><div class="ctn"><div class="stats-grid">
+    <div class="stat-c fu"><div class="stat-n" id="sB">0</div><div class="stat-l">Total Buku</div></div>
+    <div class="stat-c fu"><div class="stat-n">5</div><div class="stat-l">Kategori</div></div>
+    <div class="stat-c fu"><div class="stat-n" id="sA">0</div><div class="stat-l">Tersedia</div></div>
+    <div class="stat-c fu"><div class="stat-n" id="sM">0</div><div class="stat-l">Anggota</div></div>
+</div></div></div>
+</section>
+
+<!-- CATALOG -->
+<section id="pg-catalog" class="page">
+<div class="ctn">
+    <div class="cat-hd">
+        <h2 style="margin-bottom:20px">Katalog Buku</h2>
+        <div class="cat-bar">
+            <div class="cat-sw"><i class="fas fa-magnifying-glass"></i><input type="text" class="cat-si" id="cSearch" placeholder="Cari judul, penulis, atau kategori..." oninput="filterCat()"></div>
+            <div class="cat-fil">
+                <select class="cat-fs" id="fKat" onchange="filterCat()"><option value="all">Semua Kategori</option><option value="Fiksi">Fiksi</option><option value="Teknologi">Teknologi</option><option value="Sejarah">Sejarah</option><option value="Bisnis">Bisnis</option><option value="Sains">Sains</option></select>
+                <select class="cat-fs" id="fSort" onchange="filterCat()"><option value="ta">Judul A-Z</option><option value="td">Judul Z-A</option><option value="yn">Tahun Terbaru</option><option value="yo">Tahun Terlama</option></select>
+                <select class="cat-fs" id="fStat" onchange="filterCat()"><option value="all">Semua Status</option><option value="Tersedia">Tersedia</option><option value="Dipinjam">Dipinjam</option></select>
+            </div>
+        </div>
+        <div class="cat-info" id="cInfo">Menampilkan 0 buku</div>
+    </div>
+    <div class="cat-skel" id="cSkel"><div class="sk-bk"><div class="skel sk-cv"></div><div class="sk-bd"><div class="skel sk-ln"></div><div class="skel sk-ln" style="width:70%"></div><div class="skel sk-ln" style="width:40%"></div></div></div><div class="sk-bk"><div class="skel sk-cv"></div><div class="sk-bd"><div class="skel sk-ln"></div><div class="skel sk-ln" style="width:70%"></div><div class="skel sk-ln" style="width:40%"></div></div></div><div class="sk-bk"><div class="skel sk-cv"></div><div class="sk-bd"><div class="skel sk-ln"></div><div class="skel sk-ln" style="width:70%"></div><div class="skel sk-ln" style="width:40%"></div></div></div><div class="sk-bk"><div class="skel sk-cv"></div><div class="sk-bd"><div class="skel sk-ln"></div><div class="skel sk-ln" style="width:70%"></div><div class="skel sk-ln" style="width:40%"></div></div></div><div class="sk-bk"><div class="skel sk-cv"></div><div class="sk-bd"><div class="skel sk-ln"></div><div class="skel sk-ln" style="width:70%"></div><div class="skel sk-ln" style="width:40%"></div></div></div><div class="sk-bk"><div class="skel sk-cv"></div><div class="sk-bd"><div class="skel sk-ln"></div><div class="skel sk-ln" style="width:70%"></div><div class="skel sk-ln" style="width:40%"></div></div></div></div>
+    <div class="cat-grid" id="cGrid" style="display:none"></div>
+    <div class="empty" id="cEmpty" style="display:none"><div class="empty-ic"><i class="fas fa-book-open"></i></div><h3>Tidak Ada Buku Ditemukan</h3><p>Coba ubah kata kunci pencarian atau filter yang kamu gunakan.</p></div>
+</div>
+</section>
+
+<!-- LOGIN -->
+<section id="pg-login" class="page">
+<div class="auth-pg"><div class="auth-card">
+    <div class="auth-hd"><div class="auth-logo"><i class="fas fa-book-open"></i></div><h2>Selamat Datang</h2><p>Masuk ke akun Pustaka kamu</p></div>
+    <form id="loginF" onsubmit="doLogin(event)">
+        <div class="fg"><label class="fl">Email</label><input type="email" class="fi" id="lE" placeholder="nama@email.com" required><div class="fe" id="lEe">Email tidak ditemukan</div></div>
+        <div class="fg"><label class="fl">Password</label><input type="password" class="fi" id="lP" placeholder="Masukkan password" required><div class="fe" id="lPe">Password salah</div></div>
+        <button type="submit" class="btn btn-p" style="width:100%;margin-top:8px"><i class="fas fa-right-to-bracket"></i> Masuk</button>
+    </form>
+    <div class="auth-ft">Belum punya akun? <a onclick="nav('register')">Daftar sekarang</a></div>
+    <div class="auth-adm"><a onclick="doAdmLogin()">Login sebagai Administrator</a></div>
+</div></div>
+</section>
+
+<!-- REGISTER -->
+<section id="pg-register" class="page">
+<div class="auth-pg"><div class="auth-card">
+    <div class="auth-hd"><div class="auth-logo"><i class="fas fa-user-plus"></i></div><h2>Buat Akun Baru</h2><p>Bergabung dengan Pustaka gratis</p></div>
+    <form id="regF" onsubmit="doReg(event)">
+        <div class="fg"><label class="fl">Nama Lengkap</label><input type="text" class="fi" id="rN" placeholder="Masukkan nama lengkap" required></div>
+        <div class="fg"><label class="fl">Email</label><input type="email" class="fi" id="rE" placeholder="nama@email.com" required><div class="fe" id="rEe">Email sudah terdaftar</div></div>
+        <div class="fg"><label class="fl">Password</label><input type="password" class="fi" id="rP" placeholder="Minimal 6 karakter" required minlength="6"></div>
+        <button type="submit" class="btn btn-p" style="width:100%;margin-top:8px"><i class="fas fa-user-check"></i> Daftar</button>
+    </form>
+    <div class="auth-ft">Sudah punya akun? <a onclick="nav('login')">Masuk di sini</a></div>
+</div></div>
+</section>
+
+<!-- ADMIN -->
+<section id="pg-admin" class="page">
+<div class="ctn"><div class="adm-pg">
+    <div class="adm-hd"><div><h2>Panel Admin</h2><p style="font-size:.8125rem;color:var(--muted);margin-top:4px">Kelola koleksi buku perpustakaan</p></div><button class="btn btn-p" onclick="openAdd()"><i class="fas fa-plus"></i> Tambah Buku</button></div>
+    <div class="adm-stats" id="admStats"></div>
+    <div class="adm-tw"><div class="adm-th"><h3>Daftar Buku</h3><div class="adm-sw"><i class="fas fa-magnifying-glass"></i><input type="text" class="adm-se" id="aSearch" placeholder="Cari buku..." oninput="renderAdm()"></div></div><div class="adm-tb" id="admTb"></div></div>
+</div></div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" id="footer">
+<div class="ctn">
+    <div class="ft-grid">
+        <div class="ft-brand"><div class="nav-logo" onclick="nav('home')" style="margin-bottom:4px"><div class="nav-logo-ic"><i class="fas fa-book-open"></i></div><span>Pustaka</span></div><p>Platform perpustakaan digital terbaik untuk menjelajahi dunia literasi. Gratis, mudah, dan modern.</p></div>
+        <div class="ft-col"><h4>Navigasi</h4><a onclick="nav('home')">Beranda</a><a onclick="nav('catalog')">Katalog</a><a onclick="nav('login')">Masuk</a><a onclick="nav('register')">Daftar</a></div>
+        <div class="ft-col"><h4>Kategori</h4><a onclick="nav('catalog');setTimeout(()=>{$('fKat').val('Fiksi');filterCat()},100)">Fiksi</a><a onclick="nav('catalog');setTimeout(()=>{$('fKat').val('Teknologi');filterCat()},100)">Teknologi</a><a onclick="nav('catalog');setTimeout(()=>{$('fKat').val('Sejarah');filterCat()},100)">Sejarah</a><a onclick="nav('catalog');setTimeout(()=>{$('fKat').val('Bisnis');filterCat()},100)">Bisnis</a><a onclick="nav('catalog');setTimeout(()=>{$('fKat').val('Sains');filterCat()},100)">Sains</a></div>
+        <div class="ft-col"><h4>Kontak</h4><a><i class="fas fa-envelope" style="width:16px"></i> info@pustaka.id</a><a><i class="fas fa-phone" style="width:16px"></i> (021) 1234-5678</a><a><i class="fas fa-location-dot" style="width:16px"></i> Jakarta, Indonesia</a></div>
+    </div>
+    <div class="ft-bot">&copy; 2025 Pustaka. Semua hak dilindungi.</div>
+</div>
+</footer>
+
+<!-- MODAL -->
+<div id="mOverlay" onclick="if(event.target===this)closeM()"><div id="mContent"></div></div>
+
+<!-- TOASTS -->
+<div id="toasts"></div>
+
+<script>
+/* ============================================================
+   DATA 50 BUKU
+   ============================================================ */
+const DB=[
+{id:1,t:"Laskar Pelangi",a:"Andrea Hirata",y:2005,c:"Fiksi",s:"Tersedia"},
+{id:2,t:"Bumi Manusia",a:"Pramoedya Ananta Toer",y:1980,c:"Fiksi",s:"Tersedia"},
+{id:3,t:"Cantik Itu Luka",a:"Eka Kurniawan",y:2002,c:"Fiksi",s:"Dipinjam"},
+{id:4,t:"Laut Bercerita",a:"Leila S. Chudori",y:2017,c:"Fiksi",s:"Tersedia"},
+{id:5,t:"Perahu Kertas",a:"Dee Lestari",y:2009,c:"Fiksi",s:"Tersedia"},
+{id:6,t:"Ronggeng Dukuh Paruk",a:"Ahmad Tohari",y:1982,c:"Fiksi",s:"Tersedia"},
+{id:7,t:"Supernova: Ksatria Puteri Bintang Jatuh",a:"Dee Lestari",y:2001,c:"Fiksi",s:"Tersedia"},
+{id:8,t:"Negeri 5 Menara",a:"Ahmad Fuadi",y:2009,c:"Fiksi",s:"Dipinjam"},
+{id:9,t:"Hujan",a:"Tere Liye",y:2016,c:"Fiksi",s:"Tersedia"},
+{id:10,t:"Filosofi Teras",a:"Henry Manampiring",y:2018,c:"Fiksi",s:"Tersedia"},
+{id:11,t:"Clean Code",a:"Robert C. Martin",y:2008,c:"Teknologi",s:"Tersedia"},
+{id:12,t:"The Pragmatic Programmer",a:"Andrew Hunt",y:1999,c:"Teknologi",s:"Tersedia"},
+{id:13,t:"Design Patterns",a:"Erich Gamma",y:1994,c:"Teknologi",s:"Dipinjam"},
+{id:14,t:"Refactoring",a:"Martin Fowler",y:1999,c:"Teknologi",s:"Tersedia"},
+{id:15,t:"The Art of Programming",a:"Donald Knuth",y:1968,c:"Teknologi",s:"Tersedia"},
+{id:16,t:"SICP",a:"Harold Abelson",y:1985,c:"Teknologi",s:"Tersedia"},
+{id:17,t:"Code Complete",a:"Steve McConnell",y:1993,c:"Teknologi",s:"Tersedia"},
+{id:18,t:"Introduction to Algorithms",a:"Thomas Cormen",y:1990,c:"Teknologi",s:"Dipinjam"},
+{id:19,t:"The Mythical Man-Month",a:"Frederick Brooks",y:1975,c:"Teknologi",s:"Tersedia"},
+{id:20,t:"Programming Pearls",a:"Jon Bentley",y:1986,c:"Teknologi",s:"Tersedia"},
+{id:21,t:"Sapiens",a:"Yuval Noah Harari",y:2011,c:"Sejarah",s:"Tersedia"},
+{id:22,t:"Guns Germs and Steel",a:"Jared Diamond",y:1997,c:"Sejarah",s:"Tersedia"},
+{id:23,t:"Sejarah Dunia yang Disembunyikan",a:"Jonathan Black",y:2007,c:"Sejarah",s:"Tersedia"},
+{id:24,t:"1421 Tahun China Menemukan Dunia",a:"Gavin Menzies",y:2002,c:"Sejarah",s:"Dipinjam"},
+{id:25,t:"The Silk Roads",a:"Peter Frankopan",y:2015,c:"Sejarah",s:"Tersedia"},
+{id:26,t:"Sejarah Indonesia Modern",a:"M.C. Ricklefs",y:2001,c:"Sejarah",s:"Tersedia"},
+{id:27,t:"A People's History of United States",a:"Howard Zinn",y:1980,c:"Sejarah",s:"Tersedia"},
+{id:28,t:"The Pursuit of Destiny",a:"Michael Lemonick",y:2000,c:"Sejarah",s:"Tersedia"},
+{id:29,t:"Homo Deus",a:"Yuval Noah Harari",y:2015,c:"Sejarah",s:"Dipinjam"},
+{id:30,t:"Gajah Mada",a:"Langgeng Woeljanto",y:2000,c:"Sejarah",s:"Tersedia"},
+{id:31,t:"Zero to One",a:"Peter Thiel",y:2014,c:"Bisnis",s:"Tersedia"},
+{id:32,t:"The Lean Startup",a:"Eric Ries",y:2011,c:"Bisnis",s:"Tersedia"},
+{id:33,t:"Good to Great",a:"Jim Collins",y:2001,c:"Bisnis",s:"Dipinjam"},
+{id:34,t:"Rich Dad Poor Dad",a:"Robert Kiyosaki",y:1997,c:"Bisnis",s:"Tersedia"},
+{id:35,t:"Think and Grow Rich",a:"Napoleon Hill",y:1937,c:"Bisnis",s:"Tersedia"},
+{id:36,t:"The 7 Habits of Highly Effective People",a:"Stephen Covey",y:1989,c:"Bisnis",s:"Tersedia"},
+{id:37,t:"Start with Why",a:"Simon Sinek",y:2009,c:"Bisnis",s:"Tersedia"},
+{id:38,t:"Purple Cow",a:"Seth Godin",y:2003,c:"Bisnis",s:"Tersedia"},
+{id:39,t:"Outliers",a:"Malcolm Gladwell",y:2008,c:"Bisnis",s:"Dipinjam"},
+{id:40,t:"The Hard Thing About Hard Things",a:"Ben Horowitz",y:2014,c:"Bisnis",s:"Tersedia"},
+{id:41,t:"A Brief History of Time",a:"Stephen Hawking",y:1988,c:"Sains",s:"Tersedia"},
+{id:42,t:"The Selfish Gene",a:"Richard Dawkins",y:1976,c:"Sains",s:"Tersedia"},
+{id:43,t:"Cosmos",a:"Carl Sagan",y:1980,c:"Sains",s:"Dipinjam"},
+{id:44,t:"The Elegant Universe",a:"Brian Greene",y:1999,c:"Sains",s:"Tersedia"},
+{id:45,t:"Astrophysics for People in a Hurry",a:"Neil deGrasse Tyson",y:2017,c:"Sains",s:"Tersedia"},
+{id:46,t:"The Gene: An Intimate History",a:"Siddhartha Mukherjee",y:2016,c:"Sains",s:"Tersedia"},
+{id:47,t:"Silent Spring",a:"Rachel Carson",y:1962,c:"Sains",s:"Tersedia"},
+{id:48,t:"The Structure of Scientific Revolutions",a:"Thomas Kuhn",y:1962,c:"Sains",s:"Dipinjam"},
+{id:49,t:"The Demon-Haunted World",a:"Carl Sagan",y:1995,c:"Sains",s:"Tersedia"},
+{id:50,t:"What If?",a:"Randall Munroe",y:2014,c:"Sains",s:"Tersedia"}
+];
+
+/* Peta warna kategori */
+const KC={"Fiksi":{bg:"linear-gradient(135deg,#7C3AED,#A855F7)",bc:"b-fi"},"Teknologi":{bg:"linear-gradient(135deg,#2563EB,#3B82F6)",bc:"b-te"},"Sejarah":{bg:"linear-gradient(135deg,#D97706,#F59E0B)",bc:"b-se"},"Bisnis":{bg:"linear-gradient(135deg,#059669,#10B981)",bc:"b-bi"},"Sains":{bg:"linear-gradient(135deg,#0891B2,#06B6D4)",bc:"b-sa"}};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let S={pg:'home',session:null,bmk:[],hist:[],dark:false};
+
+/* ============================================================
+   localStorage HELPERS
+   ============================================================ */
+const $=id=>document.getElementById(id);
+function gB(){let d=localStorage.getItem('p_bk');if(!d){localStorage.setItem('p_bk',JSON.stringify(DB));return JSON.parse(JSON.stringify(DB))}return JSON.parse(d)}
+function sB(b){localStorage.setItem('p_bk',JSON.stringify(b))}
+function gU(){return JSON.parse(localStorage.getItem('p_us')||'[]')}
+function sU(u){localStorage.setItem('p_us',JSON.stringify(u))}
+function gS(){return JSON.parse(localStorage.getItem('p_ss')||'null')}
+function sS(s){if(s)localStorage.setItem('p_ss',JSON.stringify(s));else localStorage.removeItem('p_ss')}
+function gBk(){return JSON.parse(localStorage.getItem('p_bm')||'[]')}
+function sBk(b){localStorage.setItem('p_bm',JSON.stringify(b))}
+function gH(){return JSON.parse(localStorage.getItem('p_hi')||'[]')}
+function sH(h){localStorage.setItem('p_hi',JSON.stringify(h))}
+function gD(){return localStorage.getItem('p_dm')==='true'}
+function sD(v){localStorage.setItem('p_dm',v)}
+
+/* ============================================================
+   SOUND (Web Audio API)
+   ============================================================ */
+let actx=null;
+function snd(t){try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);o.type='sine';if(t==='c'){o.frequency.setValueAtTime(660,actx.currentTime);g.gain.setValueAtTime(.04,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.06);o.start(actx.currentTime);o.stop(actx.currentTime+.06)}else if(t==='s'){o.frequency.setValueAtTime(523,actx.currentTime);o.frequency.setValueAtTime(659,actx.currentTime+.1);o.frequency.setValueAtTime(784,actx.currentTime+.2);g.gain.setValueAtTime(.05,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.35);o.start(actx.currentTime);o.stop(actx.currentTime+.35)}else if(t==='e'){o.frequency.setValueAtTime(300,actx.currentTime);o.frequency.setValueAtTime(250,actx.currentTime+.1);g.gain.setValueAtTime(.04,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.2);o.start(actx.currentTime);o.stop(actx.currentTime+.2)}}catch(e){}}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function toast(title,msg,type='ok'){
+    const ic={ok:'fa-check',err:'fa-xmark',info:'fa-info'};
+    const t=document.createElement('div');
+    t.className=`toast toast-${type}`;
+    t.innerHTML=`<div class="t-icon"><i class="fas ${ic[type]||ic.info}"></i></div><div class="t-body"><div class="t-title">${title}</div><div class="t-msg">${msg}</div></div><button class="t-close" onclick="rmT(this.parentElement)"><i class="fas fa-xmark"></i></button>`;
+    $('toasts').appendChild(t);
+    setTimeout(()=>rmT(t),4000);
+}
+function rmT(t){if(!t||t.classList.contains('out'))return;t.classList.add('out');setTimeout(()=>t.remove(),300)}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+function openM(h){$('mOverlay').classList.add('on');$('mContent').innerHTML=h;document.body.style.overflow='hidden'}
+function closeM(){$('mOverlay').classList.remove('on');document.body.style.overflow=''}
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+function togTheme(){S.dark=!S.dark;applyTh();sD(S.dark);snd('c')}
+function applyTh(){document.documentElement.setAttribute('data-theme',S.dark?'dark':'light');$('thIc').className=S.dark?'fas fa-sun':'fas fa-moon'}
+
+/* ============================================================
+   NAVIGASI
+   ============================================================ */
+function nav(p){
+    if(p==='admin'&&(!S.session||!S.session.isAdmin)){nav('login');toast('Akses Ditolak','Halaman admin hanya untuk administrator.','err');return}
+    if((p==='login'||p==='register')&&S.session){nav('catalog');return}
+    S.pg=p;location.hash=p;
+    document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));
+    const tgt=$('pg-'+p);if(tgt){tgt.classList.add('on');tgt.style.animation='none';tgt.offsetHeight;tgt.style.animation=''}
+    document.querySelectorAll('.nav-l[data-p]').forEach(l=>l.classList.toggle('on',l.dataset.p===p));
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(p==='home')renderHome();
+    if(p==='catalog')renderCat();
+    if(p==='admin')renderAdm();
+}
+
+/* ============================================================
+   NAVBAR UPDATE
+   ============================================================ */
+function updNav(){
+    const in_=!!S.session,isA=S.session?.isAdmin;
+    $('nLogin').style.display=in_?'none':'';
+    $('nReg').style.display=in_?'none':'';
+    $('uMenu').style.display=in_?'':'none';
+    $('nAdm').style.display=isA?'':'none';
+    if(in_){$('uAv').textContent=S.session.name.charAt(0).toUpperCase();$('uDDn').textContent=S.session.name}
+    $('mLogin').style.display=in_?'none':'';
+    $('mReg').style.display=in_?'none':'';
+    $('mDiv1').style.display=in_?'none':'';
+    $('mDiv2').style.display=in_?'':'none';
+    $('mHist').style.display=in_?'':'none';
+    $('mBmk').style.display=in_?'':'none';
+    $('mAdm').style.display=isA?'':'none';
+    $('mOut').style.display=in_?'':'none';
+}
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+function togMob(){const m=$('mobMenu'),o=m.classList.contains('open');m.classList.toggle('open');$('mobIc').className=o?'fas fa-bars':'fas fa-xmark';snd('c')}
+function cMob(){$('mobMenu').classList.remove('open');$('mobIc').className='fas fa-bars'}
+function togDD(){$('uDD').classList.toggle('open');snd('c')}
+document.addEventListener('click',e=>{const m=$('uMenu');if(m&&!m.contains(e.target))$('uDD').classList.remove('open')});
+
+/* ============================================================
+   AUTH: Login
+   ============================================================ */
+function doLogin(e){
+    e.preventDefault();snd('c');
+    const em=$('lE').value.trim(),pw=$('lP').value;
+    $('lEe').classList.remove('show');$('lPe').classList.remove('show');
+    const us=gU(),u=us.find(x=>x.email===em);
+    if(!u){$('lEe').classList.add('show');snd('e');return}
+    if(u.password!==pw){$('lPe').classList.add('show');snd('e');return}
+    S.session={name:u.name,email:u.email,isAdmin:u.isAdmin||false};sS(S.session);updNav();snd('s');
+    toast('Login Berhasil','Selamat datang, '+u.name+'!');
+    $('loginF').reset();nav('catalog');
+}
+
+/* ============================================================
+   AUTH: Admin Login
+   ============================================================ */
+function doAdmLogin(){S.session={name:'Administrator',email:'admin@pustaka.id',isAdmin:true};sS(S.session);updNav();snd('s');toast('Login Admin Berhasil','Selamat datang di Panel Admin.');nav('admin')}
+
+/* ============================================================
+   AUTH: Register
+   ============================================================ */
+function doReg(e){
+    e.preventDefault();snd('c');
+    const nm=$('rN').value.trim(),em=$('rE').value.trim(),pw=$('rP').value;
+    $('rEe').classList.remove('show');
+    const us=gU();
+    if(us.find(x=>x.email===em)){$('rEe').classList.add('show');snd('e');return}
+    us.push({name:nm,email:em,password:pw,isAdmin:false});sU(us);
+    S.session={name:nm,email:em,isAdmin:false};sS(S.session);updNav();snd('s');
+    toast('Registrasi Berhasil','Akun telah dibuat. Selamat datang, '+nm+'!');
+    $('regF').reset();nav('catalog');
+}
+
+/* ============================================================
+   AUTH: Logout
+   ============================================================ */
+function logout(){S.session=null;sS(null);updNav();$('uDD').classList.remove('open');snd('c');toast('Keluar','Kamu telah logout dari akun.','info');nav('home')}
+
+/* ============================================================
+   BOOK CARD HTML
+   ============================================================ */
+function bkHTML(b){
+    const k=KC[b.c]||KC["Fiksi"],bm=S.bmk.includes(b.id),av=b.s==='Tersedia';
+    return `<div class="bk-card" data-id="${b.id}"><div class="bk-cv" style="background:${k.bg}"><div class="bk-badges"><span class="badge ${k.bc}">${b.c}</span></div><div class="bk-acts"><button class="bk-act ${bm?'bmed':''}" onclick="togBmk(${b.id},event)" title="${bm?'Hapus dari favorit':'Tambah ke favorit'}" aria-label="Toggle bookmark"><i class="fas fa-heart"></i></button></div><div class="bk-lt">${b.t.charAt(0)}</div><div class="bk-mt">${b.t}</div></div><div class="bk-body"><div class="bk-ttl">${b.t}</div><div class="bk-aut">${b.a}</div><div class="bk-yr">${b.y}</div><div class="bk-foot"><span class="badge ${av?'b-ok':'b-warn'}"><i class="fas ${av?'fa-circle-check':'fa-clock'}"></i> ${b.s}</span><button class="bk-bor ${av?'av':'brd'}" onclick="${av?`borBk(${b.id})`:''}" ${av?'':'disabled'}>${av?'<i class="fas fa-hand-holding"></i> Pinjam':'<i class="fas fa-hourglass-half"></i> Dipinjam'}</button></div></div></div>`;
+}
+
+/* ============================================================
+   RENDER: Home
+   ============================================================ */
+function renderHome(){
+    const bk=gB(),av=bk.filter(b=>b.s==='Tersedia');
+    const pop=av.length>=8?shuffle(av).slice(0,8):bk.slice(0,8);
+    $('popGrid').innerHTML=pop.map(bkHTML).join('');
+    animN('sB',bk.length);animN('sA',bk.filter(b=>b.s==='Tersedia').length);animN('sM',gU().length);
+    obsFU();
+}
+function animN(id,tgt){const el=$(id);if(!el)return;let c=0;const st=Math.max(1,Math.ceil(tgt/30));const iv=setInterval(()=>{c+=st;if(c>=tgt){c=tgt;clearInterval(iv)}el.textContent=c},30)}
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+
+/* ============================================================
+   RENDER: Catalog
+   ============================================================ */
+function renderCat(){$('cSkel').style.display='';$('cGrid').style.display='none';$('cEmpty').style.display='none';setTimeout(()=>{filterCat();$('cSkel').style.display='none'},500)}
+
+function filterCat(){
+    const bk=gB(),q=$('cSearch').value.toLowerCase().trim(),kat=$('fKat').value,sort=$('fSort').value,st=$('fStat').value;
+    let f=bk.filter(b=>{
+        const match=q===''||(b.t.toLowerCase().includes(q)||b.a.toLowerCase().includes(q)||b.c.toLowerCase().includes(q));
+        const mk=kat==='all'||b.c===kat;
+        const ms=st==='all'||b.s===st;
+        return match&&mk&&ms;
+    });
+    if(sort==='ta')f.sort((a,b)=>a.t.localeCompare(b.t));
+    else if(sort==='td')f.sort((a,b)=>b.t.localeCompare(a.t));
+    else if(sort==='yn')f.sort((a,b)=>b.y-a.y);
+    else if(sort==='yo')f.sort((a,b)=>a.y-b.y);
+
+    $('cInfo').textContent=`Menampilkan ${f.length} buku`;
+    if(f.length===0){$('cGrid').style.display='none';$('cEmpty').style.display=''}
+    else{$('cGrid').style.display='';$('cEmpty').style.display='none';$('cGrid').innerHTML=f.map(bkHTML).join('')}
+}
+
+/* ============================================================
+   PINJAM BUKU
+   ============================================================ */
+function borBk(id){
+    if(!S.session){toast('Belum Login','Silakan login terlebih dahulu untuk meminjam buku.','info');nav('login');return}
+    const bk=gB(),b=bk.find(x=>x.id===id);
+    if(!b||b.s!=='Tersedia')return;
+    b.s='Dipinjam';sB(bk);
+    const h=gH();h.push({id:b.id,t:b.t,a:b.a,c:b.c,date:new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})});sH(h);
+    S.hist=h;snd('s');toast('Berhasil Dipinjam',`"${b.t}" telah berhasil dipinjam.`);
+    if(S.pg==='catalog')filterCat();else if(S.pg==='home')renderHome();else if(S.pg==='admin')renderAdm();
+}
+
+/* ============================================================
+   BOOKMARK
+   ============================================================ */
+function togBmk(id,e){
+    e.stopPropagation();snd('c');
+    let bm=gBk();
+    const i=bm.indexOf(id);
+    if(i>-1){bm.splice(i,1);toast('Dihapus dari Favorit','Buku telah dihapus dari daftar favorit.','info')}
+    else{bm.push(id);snd('s');toast('Ditambah ke Favorit','Buku telah ditambah ke daftar favorit.')}
+    sBk(bm);S.bmk=bm;
+    if(S.pg==='catalog')filterCat();else if(S.pg==='home')renderHome();
+}
+
+/* ============================================================
+   MODAL: Riwayat
+   ============================================================ */
+function showHist(){
+    if(!S.session)return;
+    const h=gH();$('uDD').classList.remove('open');
+    let items='';
+    if(h.length===0)items='<div class="empty" style="padding:40px 20px"><div class="empty-ic" style="width:60px;height:60px;font-size:1.3rem"><i class="fas fa-clock-rotate-left"></i></div><h3>Belum Ada Riwayat</h3><p>Kamu belum pernah meminjam buku.</p></div>';
+    else items=h.slice().reverse().map(x=>{const k=KC[x.c]||KC["Fiksi"];return `<div class="hi"><div class="hi-cv" style="background:${k.bg}">${x.t.charAt(0)}</div><div style="flex:1"><div class="hi-ttl">${x.t}</div><div class="hi-dt">${x.a} &middot; ${x.date}</div></div><span class="badge b-warn"><i class="fas fa-clock"></i> Dipinjam</span></div>`}).join('');
+    openM(`<div class="m-head"><h3>Riwayat Pinjaman</h3><button class="m-close" onclick="closeM()"><i class="fas fa-xmark"></i></button></div><div class="m-body">${items}</div>`);
+}
+
+/* ============================================================
+   MODAL: Bookmarks
+   ============================================================ */
+function showBmk(){
+    if(!S.session)return;
+    const bm=gBk(),bk=gB();$('uDD').classList.remove('open');
+    let items='';
+    if(bm.length===0)items='<div class="empty" style="padding:40px 20px"><div class="empty-ic" style="width:60px;height:60px;font-size:1.3rem"><i class="fas fa-heart"></i></div><h3>Belum Ada Favorit</h3><p>Tambahkan buku ke favorit dengan klik ikon hati.</p></div>';
+    else items=bm.map(id=>{const b=bk.find(x=>x.id===id);if(!b)return'';const k=KC[b.c]||KC["Fiksi"];return `<div class="bmi" onclick="closeM();nav('catalog')"><div class="hi-cv" style="background:${k.bg}">${b.t.charAt(0)}</div><div style="flex:1"><div class="bmi-t">${b.t}</div><div class="bmi-a">${b.a} &middot; ${b.y}</div></div><button class="bmi-r" onclick="event.stopPropagation();togBmk(${id},event);setTimeout(showBmk,100)" title="Hapus"><i class="fas fa-xmark"></i></button></div>`}).join('');
+    openM(`<div class="m-head"><h3>Favorit Saya</h3><button class="m-close" onclick="closeM()"><i class="fas fa-xmark"></i></button></div><div class="m-body">${items}</div>`);
+}
+
+/* ============================================================
+   ADMIN: Render
+   ============================================================ */
+function renderAdm(){
+    const bk=gB();
+    /* Stats */
+    const total=bk.length,av=bk.filter(b=>b.s==='Tersedia').length,br=bk.filter(b=>b.s==='Dipinjam').length,kat=new Set(bk.map(b=>b.c)).size;
+    $('admStats').innerHTML=`
+        <div class="card adm-sc"><div class="adm-si" style="background:var(--accent-l);color:var(--accent)"><i class="fas fa-book"></i></div><div><div class="adm-sn">${total}</div><div class="adm-sl">Total Buku</div></div></div>
+        <div class="card adm-sc"><div class="adm-si" style="background:var(--ok-l);color:var(--ok)"><i class="fas fa-circle-check"></i></div><div><div class="adm-sn">${av}</div><div class="adm-sl">Tersedia</div></div></div>
+        <div class="card adm-sc"><div class="adm-si" style="background:var(--warn-l);color:var(--warn)"><i class="fas fa-clock"></i></div><div><div class="adm-sn">${br}</div><div class="adm-sl">Dipinjam</div></div></div>
+        <div class="card adm-sc"><div class="adm-si" style="background:var(--fi-l);color:var(--fi)"><i class="fas fa-layer-group"></i></div><div><div class="adm-sn">${kat}</div><div class="adm-sl">Kategori</div></div></div>`;
+
+    /* Table — FIX: $$ diganti $ */
+    const q=($('aSearch').value||'').toLowerCase().trim();
+    let f=bk.filter(b=>!q||b.t.toLowerCase().includes(q)||b.a.toLowerCase().includes(q));
+    if(f.length===0){
+        $('admTb').innerHTML='<div class="empty" style="padding:40px 20px"><div class="empty-ic" style="width:60px;height:60px;font-size:1.3rem"><i class="fas fa-book"></i></div><h3>Tidak Ada Data</h3></div>';
+        return;
+    }
+    $('admTb').innerHTML=`<table><thead><tr><th>Buku</th><th>Penulis</th><th>Tahun</th><th>Kategori</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${f.map(b=>{const k=KC[b.c]||KC["Fiksi"];return `<tr><td><div class="adm-bi"><div class="adm-mc" style="background:${k.bg}">${b.t.charAt(0)}</div><div class="adm-btl">${b.t}</div></div></td><td>${b.a}</td><td>${b.y}</td><td><span class="badge ${k.bc}">${b.c}</span></td><td><span class="badge ${b.s==='Tersedia'?'b-ok':'b-warn'}">${b.s}</span></td><td><div class="adm-ab"><button class="adm-abtn edt" onclick="openEdit(${b.id})" title="Edit"><i class="fas fa-pen"></i></button><button class="adm-abtn del" onclick="confirmDel(${b.id})" title="Hapus"><i class="fas fa-trash"></i></button></div></td></tr>`}).join('')}</tbody></table>`;
+}
+
+/* ============================================================
+   ADMIN: Tambah Buku
+   ============================================================ */
+function openAdd(){
+    openM(`<div class="m-head"><h3>Tambah Buku Baru</h3><button class="m-close" onclick="closeM()"><i class="fas fa-xmark"></i></button></div><div class="m-body"><form id="addF"><div class="fg"><label class="fl">Judul</label><input class="fi" id="aT" required></div><div class="fg"><label class="fl">Penulis</label><input class="fi" id="aA" required></div><div class="fg"><label class="fl">Tahun</label><input type="number" class="fi" id="aY" required min="1900" max="2025"></div><div class="fg"><label class="fl">Kategori</label><select class="fi" id="aC" style="cursor:pointer" required><option value="Fiksi">Fiksi</option><option value="Teknologi">Teknologi</option><option value="Sejarah">Sejarah</option><option value="Bisnis">Bisnis</option><option value="Sains">Sains</option></select></div></form></div><div class="m-foot"><button class="btn btn-s" onclick="closeM()">Batal</button><button class="btn btn-p" onclick="doAdd()"><i class="fas fa-plus"></i> Tambah</button></div>`);
+}
+
+function doAdd(){
+    const t=$('aT').value.trim(),a=$('aA').value.trim(),y=parseInt($('aY').value),c=$('aC').value;
+    if(!t||!a||!y){toast('Error','Semua field harus diisi.','err');snd('e');return}
+    const bk=gB();const id=bk.length?Math.max(...bk.map(b=>b.id))+1:1;
+    bk.push({id,t,a,y,c,s:'Tersedia'});sB(bk);snd('s');toast('Berhasil','Buku "'+t+'" telah ditambahkan.');closeM();renderAdm();
+}
+
+/* ============================================================
+   ADMIN: Edit Buku
+   ============================================================ */
+function openEdit(id){
+    const bk=gB(),b=bk.find(x=>x.id===id);
+    if(!b)return;
+    openM(`<div class="m-head"><h3>Edit Buku</h3><button class="m-close" onclick="closeM()"><i class="fas fa-xmark"></i></button></div><div class="m-body"><form id="edF"><div class="fg"><label class="fl">Judul</label><input class="fi" id="eT" value="${b.t.replace(/"/g,'&quot;')}" required></div><div class="fg"><label class="fl">Penulis</label><input class="fi" id="eA" value="${b.a.replace(/"/g,'&quot;')}" required></div><div class="fg"><label class="fl">Tahun</label><input type="number" class="fi" id="eY" value="${b.y}" required min="1900" max="2025"></div><div class="fg"><label class="fl">Kategori</label><select class="fi" id="eC" style="cursor:pointer" required><option value="Fiksi" ${b.c==='Fiksi'?'selected':''}>Fiksi</option><option value="Teknologi" ${b.c==='Teknologi'?'selected':''}>Teknologi</option><option value="Sejarah" ${b.c==='Sejarah'?'selected':''}>Sejarah</option><option value="Bisnis" ${b.c==='Bisnis'?'selected':''}>Bisnis</option><option value="Sains" ${b.c==='Sains'?'selected':''}>Sains</option></select></div><div class="fg"><label class="fl">Status</label><select class="fi" id="eS" style="cursor:pointer"><option value="Tersedia" ${b.s==='Tersedia'?'selected':''}>Tersedia</option><option value="Dipinjam" ${b.s==='Dipinjam'?'selected':''}>Dipinjam</option></select></div></form></div><div class="m-foot"><button class="btn btn-s" onclick="closeM()">Batal</button><button class="btn btn-p" onclick="doEdit(${id})"><i class="fas fa-check"></i> Simpan</button></div>`);
+    /* Fokus ke field judul setelah modal terbuka */
+    setTimeout(()=>{const el=$('eT');if(el)el.focus()},100);
+}
+
+function doEdit(id){
+    const t=$('eT').value.trim(),a=$('eA').value.trim(),y=parseInt($('eY').value),c=$('eC').value,s=$('eS').value;
+    if(!t||!a||!y){toast('Error','Semua field harus diisi.','err');snd('e');return}
+    const bk=gB(),b=bk.find(x=>x.id===id);
+    if(!b)return;
+    b.t=t;b.a=a;b.y=y;b.c=c;b.s=s;
+    sB(bk);
+    snd('s');
+    toast('Berhasil','Buku "'+t+'" telah diperbarui.');
+    closeM();
+    renderAdm();
+}
+
+/* ============================================================
+   ADMIN: Hapus Buku
+   ============================================================ */
+function confirmDel(id){
+    const bk=gB(),b=bk.find(x=>x.id===id);
+    if(!b)return;
+    openM(`<div class="m-head"><h3>Hapus Buku</h3><button class="m-close" onclick="closeM()"><i class="fas fa-xmark"></i></button></div><div class="m-body" style="text-align:center"><div style="width:56px;height:56px;border-radius:50%;background:var(--err-l);color:var(--err);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 16px"><i class="fas fa-trash"></i></div><p style="font-size:.875rem;color:var(--text2);line-height:1.6">Apakah kamu yakin ingin menghapus buku <strong>"${b.t.replace(/</g,'&lt;')}"</strong>? Tindakan ini tidak dapat dibatalkan.</p></div><div class="m-foot"><button class="btn btn-s" onclick="closeM()">Batal</button><button class="btn btn-d" onclick="doDel(${id})"><i class="fas fa-trash"></i> Hapus</button></div>`);
+}
+
+function doDel(id){
+    let bk=gB();bk=bk.filter(x=>x.id!==id);sB(bk);
+    let bm=gBk();bm=bm.filter(x=>x!==id);sBk(bm);S.bmk=bm;
+    snd('s');toast('Berhasil','Buku telah dihapus.');closeM();renderAdm();
+}
+
+/* ============================================================
+   FADE-UP OBSERVER
+   ============================================================ */
+function obsFU(){
+    const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})},{threshold:.15});
+    document.querySelectorAll('.fu:not(.vis)').forEach(el=>obs.observe(el));
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init(){
+    S.dark=gD();applyTh();
+    S.session=gS();
+    S.bmk=gBk();
+    S.hist=gH();
+    updNav();
+    const hash=location.hash.replace('#','');
+    if(hash&&['home','catalog','login','register','admin'].includes(hash))nav(hash);
+    else{location.hash='home';renderHome()}
+    obsFU();
+}
+
+init();
+</script>
+</body>
+</html>
